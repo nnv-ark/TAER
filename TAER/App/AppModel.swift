@@ -223,7 +223,11 @@ final class AppModel {
         }
         lastError = nil
         let days = retentionDays
-        let runner = EvictionRunner()
+        let runner = EvictionRunner(
+            scanner: CloudScanner(),
+            backend: EvictionBackendResolver.defaultBackend(),
+            validator: CloudCandidateValidator()
+        )
         activity = .scanning(kind: kind, filesChecked: 0)
         AppLog.append(
             "run start kind=\(kindLabel(kind)) dryRun=\(dryRun) retentionDays=\(days)"

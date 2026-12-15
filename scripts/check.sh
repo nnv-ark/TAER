@@ -40,4 +40,15 @@ xcodebuild \
     build \
     -quiet
 
+step "TAER Mobile: iOS simulator build (warnings are errors)"
+xcodebuild \
+    -project TAER.xcodeproj \
+    -scheme TAERMobile \
+    -configuration Debug \
+    -destination "generic/platform=iOS Simulator" \
+    -derivedDataPath build/DerivedDataMobile \
+    CODE_SIGNING_ALLOWED=NO \
+    build \
+    -quiet
+
 step "all checks passed"

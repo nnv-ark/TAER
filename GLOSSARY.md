@@ -16,6 +16,9 @@ when `touched` is older than N days. A date exactly at the cutoff counts as rece
 must be strictly older. Note the contrast: checking both dates means a file that was modified
 long ago but opened yesterday is *touched*.
 
+On iOS/iPadOS there is no last-opened data for Files provider documents, so mobile `touched`
+is the modification date alone. The owner accepted this as a documented platform deviation.
+
 ## retention window
 
 The configured number of days (default **30**) that a file must be untouched to become a
@@ -62,6 +65,25 @@ icon in Finder and downloads again when opened. Eviction deletes no user data.
 The mechanism that performs one eviction. Primary backend: `brctl evict`. Fallback backend:
 `FileManager.evictUbiquitousItem` (used only if `brctl` is unavailable, e.g. after a future
 macOS removes it).
+
+## granted folder
+
+An iCloud Drive folder (or the iCloud Drive container, if the picker offers it) that the user
+selected with the system document picker. TAER Mobile can only read and evict inside granted
+folders. Mobile uses `FileManager.evictUbiquitousItem` as its backend; there is no `brctl` on
+iOS.
+
+## bookmark
+
+The security-scoped bookmark stored for a granted folder. Resolving it and calling
+`startAccessingSecurityScopedResource` gives TAER access for the run. A stale or revoked
+bookmark is surfaced and the user re-picks the folder.
+
+## best-effort background run
+
+An iOS BGProcessingTask or Shortcuts-launched run. iOS chooses the actual time and may skip or
+delay it; it is not the Mac's guaranteed daily scheduler, and it is always described that way
+in the UI and README.
 
 ## Preview
 

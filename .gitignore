@@ -7,6 +7,7 @@ xcuserdata/
 TaerKit/.build/
 TaerKit/.swiftpm/
 TAER/Info.plist
+TAERMobile/Info.plist
 Config/Secrets.xcconfig
 .env
 .cache/

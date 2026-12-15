@@ -2,9 +2,10 @@
 
 <img src="docs/icon.png" width="128" alt="TAER icon">
 
-**TAER** makes your Mac *tær* — clear. The name is the Icelandic word for clear, as in clear
-water; clear water reflects a cloudy sky. TAER moves files in iCloud Drive that you have not
-touched for a while into the cloud, so the Mac becomes clear of local copies.
+**TAER** makes your Apple devices *tær* — clear. The name is the Icelandic word for clear, as
+in clear water; clear water reflects a cloudy sky. TAER moves files in iCloud Drive that you
+have not touched for a while into the cloud, so the device becomes clear of local copies.
+There is a macOS menu-bar app and a folder-scoped iPhone/iPad app.
 
 A small menu-bar app for macOS. After 30 untouched days (configurable), a file's local copy is
 evicted; the file stays in iCloud and downloads again when you open it. Files are always
@@ -56,9 +57,10 @@ strictly untouched for longer than N days.
 
 ## Install
 
-Requirements: macOS 14 or later, a signed-in iCloud account, Xcode with Swift 6 (developed
-with Xcode 27.2), and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`) to build from source. There are no external Swift packages.
+Requirements: macOS 14 or later for the Mac app, iOS/iPadOS 18 or later for the mobile app, a
+signed-in iCloud account, Xcode with Swift 6 (developed with Xcode 27.2), and
+[XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) to build from
+source. There are no external Swift packages.
 
 ```sh
 git clone https://github.com/nnv-ark/TAER.git
@@ -126,6 +128,39 @@ freed MB, backend, skip counts including `changedDuringRun`), plus individual fa
 created with owner-only permissions and is never truncated while appending. `os.Logger` uses
 subsystem `is.nnv.taer` with private interpolation for error text.
 
+## iPhone and iPad
+
+`TAERMobile` is a universal iOS/iPadOS app with the same rules, oldest-first order and
+`TaerKit` engine. iOS is not macOS: a third-party app cannot enumerate the whole iCloud Drive
+without user selection, has no login item and no guaranteed daily run. TAER Mobile therefore
+works **folder-scoped**:
+
+- Choose one or more folders in the system Files picker once. TAER stores security-scoped
+  bookmarks and only ever reads/evicts inside those folders. The picker may also offer the
+  iCloud Drive container itself; that is simply treated as one granted folder and shown as
+  "iCloud Drive". Removing a folder revokes its access.
+- On iPhone/iPad, **touched = last modified only**. Files exposes no last-opened date for
+  iCloud Drive documents; this is a documented deviation from the Mac.
+- Same safety rules and revalidation before each eviction; eviction uses the public
+  `FileManager.evictUbiquitousItem` API (no `brctl`). Nothing is deleted from iCloud and an
+  evicted file downloads again when opened.
+- **Preview** and **Run Now** with the same progress and a persisted last-run summary.
+- **Background:** a BGProcessingTask is requested for the configured daily hour and an App
+  Intent ("Run TAER Now") is exposed to Shortcuts. Neither is guaranteed at 03:00: iOS
+  chooses when background work runs, and a Shortcuts automation that opens TAER may require
+  the device to be unlocked. The UI always describes this as best effort.
+
+Build/run: run `scripts/generate.sh`, open `TAER.xcodeproj`, pick the `TAERMobile` scheme and
+your iPhone/iPad. Device signing uses the Apple Development identity and the team from the
+untracked `Config/Secrets.xcconfig`; no team ID is committed. The target builds for the iOS
+simulator in `scripts/check.sh` (without signing).
+
+Verified on an iPhone 15 Pro Max (iOS 27.2.1): a folder granted through the picker reported
+two iCloud files as `isUbiquitousItem = true`, `isUploaded = true` and a real download status;
+`evictUbiquitousItem` succeeded and the file became
+`NSURLUbiquitousItemDownloadingStatusNotDownloaded`. The same universal target is built for
+iPad; the on-device iPad repeat is still pending a connected iPad.
+
 ## How it works
 
 `TaerKit` (local Swift package, no dependencies) holds the rules and the run:
@@ -177,26 +212,29 @@ Layout:
 
 | Path | What |
 | --- | --- |
-| `TaerKit/` | Pure core: `SelectionPolicy`, `DailySchedule`, `CloudScanner`, `EvictionBackend`s, `EvictionRunner`, `RunSummary` |
+| `TaerKit/` | Multiplatform core: `SelectionPolicy`, `DailySchedule`, `CloudScanner` (macOS), `EvictionBackend`s, `EvictionRunner`, `RunSummary` |
 | `TaerKit/Tests/` | Swift Testing tests for the three seams |
 | `TAER/App/` | `TAERApp`, `AppDelegate`, `AppModel`, login item, log |
 | `TAER/App/Views/` | `MenuBarView`, `SettingsView`, `SetupView` |
+| `TAERMobile/` | iPhone/iPad app: folder bookmarks, mobile scanner/validator, model, BGProcessingTask, App Intent, `MobileRootView` |
 | `TAER/Resources/TAER.icon` | Icon Composer source (Xcode compiles it to Assets.car + .icns fallback) |
 | `project.yml` | XcodeGen spec (the `.xcodeproj` is generated, not committed) |
 | `scripts/` | `generate.sh`, `check.sh`, `install.sh`, `install-hooks.sh` |
 | `Config/` | `Base.xcconfig`; untracked `Secrets.xcconfig` for Developer ID |
-| `docs/adr/` | Decisions 0001–0003 |
-| `.scratch/taer-v1/spec.md` | Problem, stories, implementation and testing decisions |
+| `docs/adr/` | Decisions 0001–0005 (Mac and mobile) |
+| `.scratch/taer-v1/spec.md` | Mac v1: problem, stories, implementation and testing decisions |
+| `.scratch/taer-mobile-v1/spec.md` | Mobile v1: folder-scoped access, spike result, background limits |
 | `GLOSSARY.md` | Canonical terms (use these exact words) |
 
 ```sh
-scripts/check.sh            # the CI gate: format lint, TaerKit build/tests, app build
+scripts/check.sh            # the CI gate: format lint, TaerKit tests, Mac app build, iOS simulator build
 scripts/check.sh --fast     # lint + TaerKit tests (pre-commit hook)
 scripts/install-hooks.sh    # install the pre-commit hook
 swift test --package-path TaerKit
 ```
 
-Warnings are errors; Swift 6 strict concurrency is on; CI runs on `macos-26` with Xcode 27.2.
+Warnings are errors; Swift 6 strict concurrency is on. CI runs on `macos-26` and selects the
+newest Xcode the runner image has (currently 26.x); local development uses Xcode 27.2.
 The test seams (agreed with the owner) and the test matrix are in the spec. Tests do not touch
 TCC, real iCloud or real `brctl`; those are verified manually on a Mac (launch, allow the
 prompt, Preview, small run, compare with Finder's Remove Download). After each macOS update,
@@ -217,12 +255,16 @@ See `CONTRIBUTING.md`, `AGENTS.md`, `GLOSSARY.md` and `docs/adr/`.
 - No public notarized release, auto-updates or App Store distribution yet.
 - Packages are treated as a single item; if a package's own resource values are unavailable it
   is left alone rather than partially processed.
+- On iPhone/iPad only granted folders are visible; `touched` is modification-only; background
+  and Shortcuts runs are best effort and may be delayed or require an unlocked device. There
+  is no login item and no whole-Drive guarantee.
 
 ## Roadmap
 
 - Notarized GitHub release built in CI, then an update mechanism.
 - An optional headless mode/helper for Macs where the menu-bar app is not running, using the
   same scheduler/runner seams.
+- A remote companion (status and trigger the Mac from iPhone/iPad via CloudKit or LAN).
 - More backends for other FileProvider locations (out of scope for v1).
 - Richer run history and per-run details in the UI.
 
@@ -230,7 +272,7 @@ See `CONTRIBUTING.md`, `AGENTS.md`, `GLOSSARY.md` and `docs/adr/`.
 
 **TAER** („tær“ — tært vatn speglar skýin) flytur skjöl í iCloud Drive sem hafa ekki verið
 snert í 30 daga í skýið. Skjölin haldast óbreytt í iCloud og sækjast aftur þegar þeim er
-opnuð. Alltaf er byrjað á elstu skjölunum. Forritið opnast við innskráningu og keyrir
+opnuð. Alltaf er byrjað á elstu skjölunum. Mac-útgáfan opnast við innskráningu og keyrir
 daglega (sjálfgefið kl. 03:00), en þú getur smellt á **Run Now** eða **Preview** í
 valmyndarstikunni.
 
@@ -246,6 +288,14 @@ Stillingar: **Settings…** → „Untouched days“ (sjálfgefið 30) og „Dai
 03:00). Þú getur líka skoðað stöðuna, logg og opnað stillingasíður þaðan. Full Disk Access
 er ekki krafist; aðeins iCloud Drive-aðgangur. Engin gögn eru eyðilögð og forritið sendir
 ekkert út á netið.
+
+**Á iPhone/iPad (iOS/iPadOS 18+)** er TAER Mobile: þú velur iCloud Drive möppur í skráavali
+og TAER vistar bókamerki fyrir þær; forritið vinnur aðeins innan þeirra. Þar þýðir „óhreyft“
+síðasta breytingu (Files gefur ekki „last opened“). Eviction notar opinbert iOS-API og
+eyðir engu úr iCloud. Bakgrunnsvinna (`BGProcessingTask`) og Shortcuts-aðgerð eru
+best-effort; iOS ákveður tímann og engin trygging er fyrir kl. 03:00. Byggðu með
+`scripts/generate.sh` og opnaðu `TAER.xcodeproj` (scheme `TAERMobile`); þróunaraðgangur kemur
+úr ósporuðu `Config/Secrets.xcconfig`.
 
 ## License
 

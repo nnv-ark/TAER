@@ -14,14 +14,18 @@ open TAER.xcodeproj        # or: xcodebuild -project TAER.xcodeproj -scheme TAER
 ```
 
 - App code lives in `TAER/`; it is default-MainActor (`SWIFT_DEFAULT_ACTOR_ISOLATION`).
-- Pure rules, scanning, eviction and the run flow live in the `TaerKit` local package.
+- iPhone/iPad code lives in `TAERMobile/`; it uses the same `TaerKit` rules and runner.
+- Pure rules, scanning, eviction and the run flow live in the `TaerKit` local package; macOS
+  APIs (MDItem, brctl, the iCloud Drive root scanner) are compiled behind `#if os(macOS)`.
+- Mobile access is folder-scoped security-scoped bookmarks; mobile `touched` is modification
+  only. Do not equate a mobile folder with the Mac's whole-Drive access in code or UI.
 - `TAER/Info.plist`, `TAER.xcodeproj`, `build/` and `Config/Secrets.xcconfig` are generated or
   local; never commit them.
 
 ## Checks
 
 ```sh
-scripts/check.sh            # format lint, TaerKit build/tests, app build (the CI gate)
+scripts/check.sh            # format lint, TaerKit tests, Mac build, iOS simulator build (CI gate)
 scripts/check.sh --fast     # lint + TaerKit tests (used by the pre-commit hook)
 scripts/install-hooks.sh    # installs the pre-commit hook
 ```
@@ -44,12 +48,17 @@ Do not "fix" a rule by changing a test fixture without changing the rule in
   runner as well as the scanner.
 - Never evict on scan-time facts alone: every candidate goes through the validator immediately
   before the backend call; symlinks and paths outside the iCloud Drive root are refused.
+- On iOS the validator must also check that the URL is still inside a granted folder; the
+  mobile scanner/validator must keep using `SelectionPolicy` and the same skip reasons.
 - Never evict a file that is not uploaded, has a recent touch, or is pinned. Never delete
   content from iCloud; eviction only removes the local copy.
 - One eviction backend per run: `brctl` when present, `FileManager` fallback otherwise. Add a
   new backend behind the protocol rather than special-casing in the UI.
 - Keep UI text about permissions honest: iCloud Drive access (TCC) is the required permission;
   Full Disk Access is not requested.
+- On iOS there is no login item or guaranteed daily run: call background work best-effort and
+  do not claim a fixed 03:00 execution. Mobile eviction uses only
+  `FileManager.evictUbiquitousItem`.
 - Update `GLOSSARY.md` when a domain term changes, and the spec when scope changes.
 
 ## Review style
@@ -67,3 +76,5 @@ Two axes, both expected on a behavioural change:
 - Keep `TAER.xcodeproj` out of commits.
 - Build machines may not have a Developer ID; CI uses ad-hoc signing. Do not commit
   `Config/Secrets.xcconfig`.
+- The iOS target uses automatic Apple Development signing with the team from the untracked
+  Secrets xcconfig; CI builds it for the simulator with signing disabled.

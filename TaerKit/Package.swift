@@ -12,7 +12,8 @@ let strictSettings: [SwiftSetting] = [
 let package = Package(
     name: "TaerKit",
     platforms: [
-        .macOS(.v14)
+        .macOS(.v14),
+        .iOS(.v18),
     ],
     products: [
         .library(name: "TaerKit", targets: ["TaerKit"])

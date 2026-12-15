@@ -12,9 +12,9 @@ public struct EvictionRunner: Sendable {
     private let concurrency: Int
 
     public init(
-        scanner: any CloudScanning = CloudScanner(),
-        backend: any EvictionBackend = EvictionBackendResolver.defaultBackend(),
-        validator: any EvictionValidating = CloudCandidateValidator(),
+        scanner: any CloudScanning,
+        backend: any EvictionBackend,
+        validator: any EvictionValidating,
         concurrency: Int = EvictionRunner.defaultConcurrency
     ) {
         self.scanner = scanner

@@ -1,10 +1,11 @@
-# XcodeGen spec for the TAER app. Generate with scripts/generate.sh (never edit TAER.xcodeproj).
+# XcodeGen spec for the TAER apps. Generate with scripts/generate.sh (never edit TAER.xcodeproj).
 name: TAER
 
 options:
   bundleIdPrefix: is.nnv
   deploymentTarget:
     macOS: "14.0"
+    iOS: "18.0"
   createIntermediateGroups: true
   developmentLanguage: en
   xcodeVersion: "27.2"
@@ -72,11 +73,68 @@ targets:
         COMBINE_HIDPI_IMAGES: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: TAER
 
+  TAERMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: TAERMobile
+        excludes:
+          - Info.plist
+      - path: TAER/Resources/TAER.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: TaerKit
+        product: TaerKit
+    info:
+      path: TAERMobile/Info.plist
+      properties:
+        CFBundleDisplayName: TAER
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
+        BGTaskSchedulerPermittedIdentifiers:
+          - is.nnv.taer.processing
+        UIBackgroundModes:
+          - processing
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: is.nnv.taer
+        PRODUCT_NAME: TAER
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ASSETCATALOG_COMPILER_APPICON_NAME: TAER
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+
 schemes:
   TAER:
     build:
       targets:
         TAER: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  TAERMobile:
+    build:
+      targets:
+        TAERMobile: all
     run:
       config: Debug
     archive:
