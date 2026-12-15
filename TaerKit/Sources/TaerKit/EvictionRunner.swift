@@ -180,12 +180,19 @@ public struct EvictionRunner: Sendable {
             try await backend.evict(candidate.url)
             return .evicted(candidate)
         } catch {
-            return .failed(candidate, String(describing: error))
+            return .failed(candidate, failureDescription(error))
         }
     }
 
     private static func displayPath(_ url: URL) -> String {
         (url.path as NSString).abbreviatingWithTildeInPath
+    }
+
+    private static func failureDescription(_ error: Error) -> String {
+        let raw = error.localizedDescription
+            .replacingOccurrences(of: NSHomeDirectory(), with: "~")
+            .replacingOccurrences(of: "\n", with: " ")
+        return raw.count > 300 ? String(raw.prefix(300)) + "…" : raw
     }
 }
 

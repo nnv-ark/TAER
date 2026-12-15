@@ -96,9 +96,9 @@ the backend.
 **Run flow.** Scan off the main actor → sort candidates by touched ascending then path →
 process in bounded parallel batches (default 8 concurrent evictions), revalidating each →
 progress events → Run Summary. Preview skips the eviction stage, counts every candidate as
-moved-in-plan and never updates `lastRunAt`. Failures are sampled (max 20 paths, home-abbreviated,
-in the persisted summary) and never abort the run. Stream termination cancels a running scan
-cooperatively.
+moved-in-plan and never updates `lastRunAt`. Failures are sampled (max 20 paths,
+home-abbreviated, error text capped at 300 characters, in the persisted summary) and never
+abort the run. Stream termination cancels a running scan cooperatively.
 
 **Settings.** Persisted in UserDefaults: retention window (default 30, range 1…365), daily
 hour (default 3, 0…23), last run time, last attempt time (retry throttle), last Run Summary
@@ -136,9 +136,9 @@ guidance, iCloud Drive access status with "Check Again" and "Open Settings", Sho
 
 **Logging.** A single append-only log in `~/Library/Logs/TAER.log` with run start/finish
 summaries, skip counts (including `changedDuringRun`), backend name and failure samples
-(home-abbreviated, up to 20); the file is created with owner-only permissions and never
-truncated. `os.Logger` with subsystem `is.nnv.taer` and private interpolation for error text.
-No other network or telemetry.
+(home-abbreviated paths, error text capped at 300 characters, up to 20); the file is created
+with owner-only permissions and never truncated. `os.Logger` with subsystem `is.nnv.taer`
+and private interpolation for error text. No other network or telemetry.
 
 **Identity and platform.** App name TAER, repository `nnv-ark/TAER`, bundle ID
 `is.nnv.taer`, macOS 14.0+, Swift 6 strict concurrency, MainActor default isolation in the

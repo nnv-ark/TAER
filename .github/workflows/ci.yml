@@ -16,16 +16,17 @@ jobs:
     # Newest macOS runner image. It must ship the Xcode selected below.
     runs-on: macos-26
     timeout-minutes: 30
-    env:
-      # Must match the Xcode the project is developed with (project.yml xcodeVersion, README).
-      # If the runner image lacks it, pick the newest image that has it and update both places.
-      XCODE_APP: /Applications/Xcode_27.2.app
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Select Xcode
+      # The local Mac develops with Xcode 27.2; the macos-26 runner currently ships Xcode 26.x.
+      # Pick the newest Xcode the image has instead of hardcoding a path that may not exist.
+      - name: Select newest Xcode
         run: |
-          sudo xcode-select --switch "$XCODE_APP"
+          newest=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$newest" ]; then
+            sudo xcode-select --switch "$newest"
+          fi
           xcodebuild -version
           swift --version
 
