@@ -1,0 +1,77 @@
+# XcodeGen spec for the TAER app. Generate with scripts/generate.sh (never edit TAER.xcodeproj).
+name: TAER
+
+options:
+  bundleIdPrefix: is.nnv
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  xcodeVersion: "27.2"
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+packages:
+  TaerKit:
+    path: TaerKit
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_STRICT_OBJC_MSGSEND: YES
+
+targets:
+  TAER:
+    type: application
+    platform: macOS
+    sources:
+      - path: TAER
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: TaerKit
+        product: TaerKit
+    info:
+      path: TAER/Info.plist
+      properties:
+        CFBundleDisplayName: TAER
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "© 2026 NNV ehf."
+        # Menu-bar app: no Dock icon, no main window.
+        LSUIElement: true
+        CFBundleIconFile: AppIcon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: is.nnv.taer
+        PRODUCT_NAME: TAER
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        GENERATE_INFOPLIST_FILE: NO
+        # ADR 0003: unsandboxed, hardened runtime, iCloud Drive access by user consent.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        COMBINE_HIDPI_IMAGES: YES
+
+schemes:
+  TAER:
+    build:
+      targets:
+        TAER: all
+    run:
+      config: Debug
+    archive:
+      config: Release

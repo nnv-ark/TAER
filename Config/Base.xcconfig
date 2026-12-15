@@ -1,0 +1,12 @@
+// Shared build settings for the TAER app. Defaults first; the untracked Secrets.xcconfig
+// overrides them when present (see Secrets.example.xcconfig).
+
+DEVELOPMENT_TEAM =
+// Ad-hoc without a team. Ad-hoc changes the signature on every build, and macOS then
+// forgets iCloud Drive access for the new signature: set a team and "Developer ID Application"
+// in Secrets.xcconfig for a stable local install.
+CODE_SIGN_IDENTITY = -
+// Manual: a Mac app with hardened runtime needs no provisioning profile for Developer ID.
+CODE_SIGN_STYLE = Manual
+
+#include? "Secrets.xcconfig"

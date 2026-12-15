@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+build/
+*.xcodeproj
+xcuserdata/
+.swiftpm/
+TaerKit/.build/
+TaerKit/.swiftpm/
+TAER/Info.plist
+Config/Secrets.xcconfig
+.env
