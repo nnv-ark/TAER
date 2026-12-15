@@ -159,7 +159,10 @@ Verified on an iPhone 15 Pro Max (iOS 27.2.1): a folder granted through the pick
 two iCloud files as `isUbiquitousItem = true`, `isUploaded = true` and a real download status;
 `evictUbiquitousItem` succeeded and the file became
 `NSURLUbiquitousItemDownloadingStatusNotDownloaded`. The same universal target is built for
-iPad; the on-device iPad repeat is still pending a connected iPad.
+iPad and its layout was checked in the iPad simulator; the on-device iPad repeat is still
+pending a connected iPad. Scanning the whole iCloud Drive container on iPhone took more than
+five minutes for ~21k items in our test, so prefer granting specific folders for phone runs
+and keep the app open until the run finishes.
 
 ## How it works
 
@@ -258,6 +261,9 @@ See `CONTRIBUTING.md`, `AGENTS.md`, `GLOSSARY.md` and `docs/adr/`.
 - On iPhone/iPad only granted folders are visible; `touched` is modification-only; background
   and Shortcuts runs are best effort and may be delayed or require an unlocked device. There
   is no login item and no whole-Drive guarantee.
+- A whole-Drive foreground scan on iPhone/iPad is slow (minutes for tens of thousands of
+  files) and is suspended when the app is locked/backgrounded. Prefer specific folders on
+  mobile; the Mac app is the fast full-Drive option.
 
 ## Roadmap
 
