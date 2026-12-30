@@ -11,3 +11,6 @@ TAERMobile/Info.plist
 Config/Secrets.xcconfig
 .env
 .cache/
+
+__pycache__/
+*.pyc
