@@ -1,0 +1,20 @@
+TAER makes your iCloud Drive tær — clear.
+
+Choose the iCloud Drive folders you want TAER to look after, set how many days count as untouched (30 by default), and TAER moves the local copies of old files into iCloud. Files are always handled oldest first.
+
+CLEAR SPACE, KEEP YOUR FILES
+• Oldest first. TAER sorts by how recently a file was touched and starts with the oldest.
+• Preview before you move anything. See how many files would become cloud-only and how much space would be freed.
+• Safe by design. TAER only evicts files that are uploaded to iCloud, have a local copy, and have been untouched for the whole window. Each candidate is re-checked immediately before its local copy is removed.
+• Nothing is deleted from iCloud. An evicted file downloads again when you open it.
+
+BUILT FOR iPHONE AND iPAD
+• Folder-scoped access. You choose the folders in the system Files picker; TAER remembers them with security-scoped bookmarks and only ever works inside them. Remove a folder to revoke access.
+• Your rules. Set the untouched window from 1 to 365 days and choose the daily hour.
+• Best-effort background. TAER requests background processing at your daily hour and offers a Shortcuts action, "Run TAER Now". iOS decides when background work actually runs; a guaranteed fixed time is not possible on iPhone or iPad.
+• Clear, honest status. See the last run, skip reasons, failures, and progress while a run is in progress.
+
+HOW "UNTOUCHED" WORKS ON iPHONE AND iPAD
+Files on iOS do not expose a last-opened date to apps, so TAER Mobile uses the file's last modified date. A file modified within the window stays on your device. Files are never modified or deleted in iCloud by TAER.
+
+TAER is made in Iceland by NNV ehf. No account. No tracking. No analytics. No network requests.

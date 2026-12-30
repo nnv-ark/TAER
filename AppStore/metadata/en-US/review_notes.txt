@@ -1,0 +1,8 @@
+TAER Mobile is a folder-scoped iCloud Drive cleanup utility for iPhone and iPad. No account or sign-in is needed.
+
+To review:
+1. In the Files app, create or open a folder in iCloud Drive with one or two locally downloaded files (avoid cloud-only placeholders for the first run).
+2. In TAER, tap "Choose iCloud Drive Folders…" and pick that folder (or iCloud Drive itself).
+3. Tap Preview to see the plan; tap Run Now to evict eligible local copies.
+
+How it works: access is granted only through the system document picker and stored as a security-scoped bookmark. The app scans only granted folders, uses the public FileManager.evictUbiquitousItem API to remove local copies while keeping the iCloud copies, and never deletes from iCloud. On iOS, "untouched" is the file's modification date because Files does not expose a last-opened date. Background processing uses BGProcessingTask and a Shortcuts App Intent; the timing is best effort. No data is collected and the app makes no third-party network requests.

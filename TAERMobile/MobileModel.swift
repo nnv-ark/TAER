@@ -61,11 +61,59 @@ final class MobileModel {
         {
             self.lastSummary = summary
         }
+
+        #if DEBUG
+            if ProcessInfo.processInfo.environment["TAER_SNAPSHOT"] == "1" {
+                store.setSnapshotGrants(["Documents", "Projects", "Archive"])
+                let now = Date()
+                let skipped = SkipCounts(
+                    modifiedRecently: 63,
+                    openedRecently: 12,
+                    pinned: 4,
+                    notUploaded: 0,
+                    alreadyInCloud: 1841,
+                    changedSinceScan: 1
+                )
+                self.retentionDays = 30
+                self.lastSummary = RunSummary(
+                    startedAt: now.addingTimeInterval(-3_720),
+                    finishedAt: now.addingTimeInterval(-3_600),
+                    dryRun: false,
+                    retentionDays: 30,
+                    candidates: 128,
+                    evicted: 126,
+                    failed: 2,
+                    freedBytes: 4_600_000_000,
+                    skipped: skipped,
+                    backendName: "FileManager",
+                    failureSamples: []
+                )
+                self.previewSummary = RunSummary(
+                    startedAt: now.addingTimeInterval(-600),
+                    finishedAt: now.addingTimeInterval(-590),
+                    dryRun: true,
+                    retentionDays: 30,
+                    candidates: 96,
+                    evicted: 96,
+                    failed: 0,
+                    freedBytes: 3_400_000_000,
+                    skipped: skipped,
+                    backendName: "preview",
+                    failureSamples: []
+                )
+            }
+        #endif
     }
 
     func start() {
         guard !started else { return }
         started = true
+        #if DEBUG
+            if ProcessInfo.processInfo.environment["TAER_SNAPSHOT"] == "1" {
+                nextBackgroundDate = DailySchedule(hour: dailyHour).nextOccurrence(after: Date())
+                return
+            }
+        #endif
         refreshAccess()
         scheduleBackground()
     }

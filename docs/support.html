@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAER — Support</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1.25rem; }
+h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; }
+.muted { opacity: 0.7; }
+a { color: #0a66c2; }
+code { font-size: 0.95em; }
+</style>
+</head>
+<body>
+<h1>TAER — Support</h1>
+<p class="muted">iPhone and iPad app · version 1.0</p>
+
+<p>TAER moves the local copies of old iCloud Drive files into iCloud, so your device has more free space. Your files stay in iCloud and download again when you open them.</p>
+
+<h2>Getting started</h2>
+<ol>
+<li>Tap <strong>Choose iCloud Drive Folders…</strong> and pick one or more folders in the system picker. You can also pick iCloud Drive itself if the picker offers it.</li>
+<li>Set how many days count as untouched (30 by default).</li>
+<li>Tap <strong>Preview</strong> to see what would happen, then <strong>Run Now</strong> to move eligible local copies into iCloud.</li>
+</ol>
+
+<h2>What does “untouched” mean on iPhone and iPad?</h2>
+<p>Files on iOS do not expose a “last opened” date to apps, so TAER Mobile uses the file’s last modified date. A file that was modified inside the chosen window is left on your device. Files are always processed oldest first. This is a documented difference from the Mac app, which also considers the last-opened date.</p>
+
+<h2>Will my files be deleted?</h2>
+<p>No. TAER only asks iOS to remove the local copy. The iCloud copy remains and downloads again when you open the file. TAER never deletes anything from iCloud.</p>
+
+<h2>Why didn’t my files move?</h2>
+<p>A file is skipped when it is not yet uploaded to iCloud, has no local copy, is already cloud-only, or was modified inside the window. If you changed, opened, or pinned a file while a run was in progress, it is re-checked right before eviction and skipped.</p>
+
+<h2>Background runs</h2>
+<p>iPhone and iPad do not allow a guaranteed daily run at a fixed time. TAER requests background processing for your chosen hour and offers a Shortcuts action, “Run TAER Now”, which you can add to a personal automation. iOS decides when background work actually happens; a run may be delayed, skipped, or require the device to be unlocked. Keep TAER open for a large foreground run.</p>
+
+<h2>Why is scanning a whole iCloud Drive slow?</h2>
+<p>Every file’s metadata must be requested from iCloud. A whole iCloud Drive with tens of thousands of files can take several minutes on a phone. For faster mobile runs, grant specific folders rather than the whole container. The Mac app is the faster option for a whole-Drive scan.</p>
+
+<h2>Privacy</h2>
+<p>TAER does not collect data. Read the <a href="privacy.html">Privacy Policy</a>.</p>
+
+<h2>Contact</h2>
+<p>Report a problem or ask a question at <a href="https://github.com/nnv-ark/TAER/issues">github.com/nnv-ark/TAER/issues</a>.</p>
+</body>
+</html>

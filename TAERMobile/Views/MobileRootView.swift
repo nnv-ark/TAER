@@ -9,11 +9,27 @@ struct MobileRootView: View {
     var body: some View {
         NavigationStack {
             Form {
-                foldersSection
-                rulesSection
-                runSection
-                lastRunSection
-                limitsSection
+                #if DEBUG
+                    if ProcessInfo.processInfo.environment["TAER_SNAPSHOT_FOCUS"] == "lastRun" {
+                        lastRunSection
+                        foldersSection
+                        rulesSection
+                        runSection
+                        limitsSection
+                    } else {
+                        foldersSection
+                        rulesSection
+                        runSection
+                        lastRunSection
+                        limitsSection
+                    }
+                #else
+                    foldersSection
+                    rulesSection
+                    runSection
+                    lastRunSection
+                    limitsSection
+                #endif
             }
             .navigationTitle("TAER")
             .frame(maxWidth: 720)

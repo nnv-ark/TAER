@@ -76,6 +76,15 @@ final class FolderStore {
         try? save()
     }
 
+    #if DEBUG
+        /// In-memory demo folders for App Store screenshots; never persisted.
+        func setSnapshotGrants(_ names: [String]) {
+            grants = names.map {
+                FolderGrant(id: UUID(), displayName: $0, lastKnownPath: "", bookmark: Data())
+            }
+        }
+    #endif
+
     /// Resolves stored bookmarks and starts security-scoped access for each. The caller owns
     /// stopping access via `stopAccess`.
     func resolveAll() -> (folders: [ResolvedFolder], failures: [String]) {

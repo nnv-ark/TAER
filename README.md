@@ -164,6 +164,15 @@ pending a connected iPad. Scanning the whole iCloud Drive container on iPhone to
 five minutes for ~21k items in our test, so prefer granting specific folders for phone runs
 and keep the app open until the run finishes.
 
+### App Store status (iPhone/iPad)
+
+The iPhone/iPad app is being prepared for its first App Store release, version 1.0.0. The
+listing copy, privacy manifest, privacy/support pages, screenshots, distribution profile and
+archive/upload scripts are in [`AppStore/`](AppStore/README.md). The App Store Connect app
+record still has to be created in the web UI (the public API cannot create one); upload and
+review submission have not happened. The Mac app is not part of the App Store submission
+because it is unsandboxed and uses the undocumented `brctl` tool.
+
 ## How it works
 
 `TaerKit` (local Swift package, no dependencies) holds the rules and the run:
@@ -255,7 +264,8 @@ See `CONTRIBUTING.md`, `AGENTS.md`, `GLOSSARY.md` and `docs/adr/`.
 - The iCloud Drive consent is per app signature. Ad-hoc rebuilds cause a fresh prompt; use the
   Developer ID config for a stable local install.
 - One policy for the whole iCloud Drive. No per-folder rules, profiles, or other providers.
-- No public notarized release, auto-updates or App Store distribution yet.
+- No public notarized release or auto-updates yet. The iPhone/iPad app is being prepared for
+  the App Store (see `AppStore/README.md`); the Mac app is not App Store-distributable as-is.
 - Packages are treated as a single item; if a package's own resource values are unavailable it
   is left alone rather than partially processed.
 - On iPhone/iPad only granted folders are visible; `touched` is modification-only; background
