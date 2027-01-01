@@ -38,7 +38,7 @@ does not contain that fixture. Logo/icon: the Icon Composer document `TAER/Resou
 The live pages are <https://nordnordvestur.com/TAER/privacy.html> and
 <https://nordnordvestur.com/TAER/support.html> (GitHub Pages, source in `docs/`).
 
-## One-time setup (needed before upload)
+## One-time setup (completed 1 January 2027, except the owner-only fields below)
 
 ### 1. Create the app record in App Store Connect
 
@@ -114,20 +114,30 @@ localization if missing. The App Privacy questionnaire, age rating, pricing, ava
 categories are answered in the App Store Connect UI. Review notes are set; review contact
 fields are filled when `ASC_REVIEW_FIRST/LAST/PHONE/EMAIL` are provided.
 
-**Current status (2026-12-30):** the distribution profile is installed and
-`AppStore/archive-ios.sh` succeeded: the archive is signed with *Apple Distribution: NNV.ehf*
-and exports a valid App Store IPA. `xcrun altool --validate-app` cannot validate yet because
-the App Store Connect app record does not exist; it reports “Unable to find Apple ID for
-Bundle ID 'is.nnv.taer' on platform 'iOS App'”. Creating the app record (step 1 above) is the
-next step before upload.
+**Current status (2027-01-01):** the App Store Connect record **TAER** (app id
+`6855244980`) exists. Version **1.0.0** is `PREPARE_FOR_SUBMISSION`, with build **1**
+uploaded and Apple's processing state `VALID`, attached to the version. The listing text,
+review notes and NNV review contact were pushed with `asc_release.py metadata`. Both
+screenshot sets are `COMPLETE`: 2 × `APP_IPHONE_61` (1206×2622) and 2 ×
+`APP_IPAD_PRO_3GEN_129` (2064×2752). App Info is rated `FOUR_PLUS`, categories are
+`UTILITIES` / `PRODUCTIVITY`, and copyright is `2026 NNV ehf.`.
 
-After upload, wait for Apple's processing (TestFlight → builds), then in App Store Connect:
+**Still to do by the owner (not submitted for review):**
 
-1. Open version **1.0.0** and select the processed build.
-2. Confirm App Privacy, age rating, pricing and availability.
-3. Check the screenshots uploaded to the 6.3" iPhone and 13" iPad slots.
-4. Test the build in TestFlight on the owner's iPhone/iPad.
-5. **Only the owner decides when to click “Submit for Review”.** This preparation does not
+- App Privacy questionnaire → **Data Not Collected** (Apple has no public API for this).
+- Price → **Free** (recommended; not set yet).
+- Availability → choose territories (e.g. all countries); not set yet.
+- TestFlight internal testing, then the decision to **Submit for Review**.
+
+Release type remains `AFTER_APPROVAL`, so if submitted it would release after approval. Change
+that in App Store Connect if a manual release is preferred.
+
+In App Store Connect now:
+
+1. Version **1.0.0** already has the processed build 1 attached.
+2. Finish App Privacy, price and availability.
+3. Test the build in TestFlight on the owner's iPhone/iPad.
+4. **Only the owner decides when to click “Submit for Review”.** This preparation does not
    submit anything for review.
 
 ## Regenerating screenshots

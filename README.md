@@ -168,10 +168,10 @@ and keep the app open until the run finishes.
 
 The iPhone/iPad app is being prepared for its first App Store release, version 1.0.0. The
 listing copy, privacy manifest, privacy/support pages, screenshots, distribution profile and
-archive/upload scripts are in [`AppStore/`](AppStore/README.md). The App Store Connect app
-record still has to be created in the web UI (the public API cannot create one); upload and
-review submission have not happened. The Mac app is not part of the App Store submission
-because it is unsandboxed and uses the undocumented `brctl` tool.
+archive/upload scripts are in [`AppStore/`](AppStore/README.md). App Store Connect now has the
+app record, version 1.0.0, listing text, screenshots and build 1 attached. App Privacy,
+price, availability and submitting for review remain owner actions. The Mac app is not part
+of the App Store submission because it is unsandboxed and uses the undocumented `brctl` tool.
 
 ## How it works
 
