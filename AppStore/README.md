@@ -35,6 +35,9 @@ Screenshots were rendered from the real SwiftUI app in the iPhone 17 Pro and iPa
 simulators with a DEBUG-only in-memory snapshot dataset (`TAER_SNAPSHOT=1`). The Release build
 does not contain that fixture. Logo/icon: the Icon Composer document `TAER/Resources/TAER.icon`.
 
+The live pages are <https://nordnordvestur.com/TAER/privacy.html> and
+<https://nordnordvestur.com/TAER/support.html> (GitHub Pages, source in `docs/`).
+
 ## One-time setup (needed before upload)
 
 ### 1. Create the app record in App Store Connect
