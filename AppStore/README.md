@@ -38,7 +38,7 @@ does not contain that fixture. Logo/icon: the Icon Composer document `TAER/Resou
 The live pages are <https://nordnordvestur.com/TAER/privacy.html> and
 <https://nordnordvestur.com/TAER/support.html> (GitHub Pages, source in `docs/`).
 
-## One-time setup (completed 1 January 2027, except the owner-only fields below)
+## One-time setup (completed 2 January 2027)
 
 ### 1. Create the app record in App Store Connect
 
@@ -110,35 +110,30 @@ ASC_KEY_ID=... ASC_ISSUER_ID=... python3 AppStore/asc_release.py status
 
 `asc_release.py metadata` sets the English (U.S.) name, subtitle, privacy URL, description,
 keywords, promotional text, support URL and review notes. It creates the iOS version 1.0.0 and
-localization if missing. The App Privacy questionnaire, age rating, pricing, availability and
-categories are answered in the App Store Connect UI. Review notes are set; review contact
-fields are filled when `ASC_REVIEW_FIRST/LAST/PHONE/EMAIL` are provided.
+localization if missing. Age rating and categories were set with the API; the App Privacy
+questionnaire, pricing and availability were done in the App Store Connect UI. Review notes
+are set; review contact fields are filled when `ASC_REVIEW_FIRST/LAST/PHONE/EMAIL` are
+provided.
 
-**Current status (2027-01-01):** the App Store Connect record **TAER** (app id
-`6855244980`) exists. Version **1.0.0** is `PREPARE_FOR_SUBMISSION`, with build **1**
-uploaded and Apple's processing state `VALID`, attached to the version. The listing text,
-review notes and NNV review contact were pushed with `asc_release.py metadata`. Both
-screenshot sets are `COMPLETE`: 2 × `APP_IPHONE_61` (1206×2622) and 2 ×
-`APP_IPAD_PRO_3GEN_129` (2064×2752). App Info is rated `FOUR_PLUS`, categories are
-`UTILITIES` / `PRODUCTIVITY`, and copyright is `2026 NNV ehf.`.
+**Current status (2027-01-02): submitted for App Review.** The App Store Connect record
+**TAER** (app id `6855244980`) has version **1.0.0** in `WAITING_FOR_REVIEW`, with build
+**1** (`VALID`) attached. Review submission `b2f5f7c6-cbc5-4bc8-a547-a389ecaec3e5` was
+submitted 2027-01-02 at 10:25 UTC. The listing text, both screenshot sets (2 ×
+`APP_IPHONE_61`, 2 × `APP_IPAD_PRO_3GEN_129`), review notes and NNV review contact are in
+place. App Info is `FOUR_PLUS`, categories `UTILITIES` / `PRODUCTIVITY`, copyright
+`2026 NNV ehf.`; Content Rights is "No, this app does not contain, show, or access
+third-party content". App Privacy is published as **Data Not Collected**.
 
-**Still to do by the owner (not submitted for review):**
+Price is **Free** (USD 0 base, US). Availability is **174 countries or regions**, everywhere
+except **China mainland**; China was excluded because it requires a security assessment and
+an AIGC services declaration/filing. The app can be added back for China later after those
+are supplied. The default Apple silicon Mac / Vision Pro compatibility availability was left
+unchanged. Release type is `AFTER_APPROVAL`: if Apple approves, the app is released
+automatically. Change this in App Store Connect if a manual release is preferred.
 
-- App Privacy questionnaire → **Data Not Collected** (Apple has no public API for this).
-- Price → **Free** (recommended; not set yet).
-- Availability → choose territories (e.g. all countries); not set yet.
-- TestFlight internal testing, then the decision to **Submit for Review**.
-
-Release type remains `AFTER_APPROVAL`, so if submitted it would release after approval. Change
-that in App Store Connect if a manual release is preferred.
-
-In App Store Connect now:
-
-1. Version **1.0.0** already has the processed build 1 attached.
-2. Finish App Privacy, price and availability.
-3. Test the build in TestFlight on the owner's iPhone/iPad.
-4. **Only the owner decides when to click “Submit for Review”.** This preparation does not
-   submit anything for review.
+The reviewed 1.0.0 build has not been separately exercised on device in TestFlight; the
+earlier 0.1.0 device smoke test on iPhone passed and the same code is used. Review time is
+Apple's to decide.
 
 ## Regenerating screenshots
 

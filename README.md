@@ -170,8 +170,10 @@ The iPhone/iPad app is being prepared for its first App Store release, version 1
 listing copy, privacy manifest, privacy/support pages, screenshots, distribution profile and
 archive/upload scripts are in [`AppStore/`](AppStore/README.md). App Store Connect now has the
 app record, version 1.0.0, listing text, screenshots and build 1 attached. App Privacy,
-price, availability and submitting for review remain owner actions. The Mac app is not part
-of the App Store submission because it is unsandboxed and uses the undocumented `brctl` tool.
+price, availability and Content Rights are complete, and version 1.0.0 was submitted for
+App Review on 2027-01-02 (now `WAITING_FOR_REVIEW`, free in 174 countries/regions excluding
+China mainland). The Mac app is not part of the App Store submission because it is
+unsandboxed and uses the undocumented `brctl` tool.
 
 ## How it works
 
